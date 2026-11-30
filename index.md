@@ -18,6 +18,8 @@ This project examines aviation, aircraft, and weather data to understand flight 
 
 ## Inside the project
 
+<iframe title="CapstoneBDA600-DASHBOARD" width="600" height="373.5" src="https://app.powerbi.com/view?r=eyJrIjoiMzYyMTJkNzEtYzEyNS00YmZjLWI0MDUtNDQ2NGNmYjQxZjZjIiwidCI6Ijk2NzNlOWE4LWFhNTctNDQ2MS05MzM2LTVmZDNmMDAzNGUxOCIsImMiOjZ9" frameborder="0" allowFullScreen="true"></iframe>
+
 ### Project Overview
 
 Learn about the research questions, objectives, and motivation behind the project.
