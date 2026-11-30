@@ -4,29 +4,14 @@ title: Home
 description: Exploring flight delays at San Diego International Airport.
 ---
 
-<div class="hero">
-  <div class="hero-content">
-    <h1>A Look into Flight Delays at San Diego International Airport</h1>
+# A Look into Flight Delays at San Diego International Airport
 
-    <p>
-      Exploring five years of historical flight data to understand
-      delay patterns and investigate the potential for predictive modeling.
-    </p>
+San Diego International Airport (SAN) is the busiest single-runway commercial airport in the United States, serving more than 25 million passengers annually. Its limited runway capacity, overnight departure curfew, and growing passenger demand create unique operational challenges that make understanding flight delays particularly important.
 
-    <a class="button" href="{{ '/overview/' | relative_url }}">
-      Explore the Project →
-    </a>
-  </div>
+This project combines five years of historical aviation, aircraft, and weather data from the BTS, FAA, and NOAA to investigate factors associated with flight delays at SAN. Using database development, exploratory data analysis, and machine learning, we examine historical delay patterns and explore the potential to predict flights arriving at or departing from SAN more than 15 minutes late.
+---
 
-  <div class="hero-detail">
-    <strong>Understanding Flight Delays at SAN</strong>
-    <span>
-      Examining how airlines, flight schedules, routes, and weather
-      conditions relate to flight performance.
-    </span>
-  </div>
-</div>
-
+## Explore the Project
 <div class="explore-section">
 
   <h2>Explore the Project</h2>
