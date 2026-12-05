@@ -499,3 +499,32 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* Team section */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+  margin: 24px;
+}
+
+.team-card {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.team-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.team-card h2 {
+  margin: 16px 0 8px;
+  font-size: 1.3rem;
+}
