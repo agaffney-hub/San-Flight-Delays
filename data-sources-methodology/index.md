@@ -14,25 +14,25 @@ Our project integrates publicly available aviation, aircraft, and weather datase
 
 Our research incorporates data from three primary sources: the Bureau of Transportation Statistics (BTS), Federal Aviation Administration (FAA), and Meteostat. These datasets provide historical flight performance, aircraft information, and weather observations relevant to flight activity at SAN.
 
-### Flight Data – Bureau of Transportation Statistics (BTS)
+<div class="team-grid">
+  <article class="team-card">
+    <h2>Flight Data – BTS</h2>
+    <p>Historical airline performance data, including flight times, routes, airlines, and reported delays. We used the On-Time Performance database for domestic flights at SAN between 2020 and 2025.</p>
+    <a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr">Access BTS Flight Data</a>
+  </article>
 
-The BTS provides historical airline performance data, including scheduled and actual departure and arrival times, flight routes, airlines, and reported delays.
+  <article class="team-card">
+    <h2>Weather Data – Meteostat</h2>
+    <p>Historical weather observations, including precipitation and wind speed, used to investigate relationships between weather and flight delays.</p>
+    <a href="https://meteostat.net/en/station/72290?t=2026-10-01/2026-10-31">Access Meteostat Weather Data</a>
+  </article>
 
-We used the On-Time Performance database to examine domestic flights arriving at and departing from San Diego International Airport between 2020 and 2025.
-
-[Access BTS Flight Data](https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr)
-
-### Weather Data – Meteostat
-
-Historical weather observations were obtained through Meteostat to investigate relationships between weather conditions and flight delays. Weather variables included precipitation, wind speed, and other recorded atmospheric conditions.
-
-[Access Meteostat Weather Data](https://meteostat.net/en/station/72290?t=2026-10-01/2026-10-31)
-
-### Aircraft Data – Federal Aviation Administration (FAA)
-
-The FAA provides aircraft registration information that helped supplement our flight records with aircraft characteristics.
-
-[Access FAA Aircraft Registry](https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/releasable_aircraft_download)
+  <article class="team-card">
+    <h2>Aircraft Data – FAA</h2>
+    <p>Aircraft registration information used to supplement flight records with aircraft characteristics.</p>
+    <a href="https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/releasable_aircraft_download">Access FAA Aircraft Registry</a>
+  </article>
+</div>
 
 ---
 
@@ -67,25 +67,32 @@ These steps helped establish a consistent dataset for exploratory analysis and p
 
 We used Python to conduct exploratory data analysis and develop predictive models. Our research incorporated several analytical techniques to investigate flight delay patterns and evaluate predictive performance.
 
-### Exploratory Data Analysis
+<div class="team-grid">
+  <article class="team-card">
+    <h2>Exploratory Data Analysis</h2>
+    <p>Examined relationships between flight delays and scheduling characteristics, airlines, routes, aircraft information, and weather conditions.</p>
+  </article>
 
-We examined relationships between flight delays and scheduling characteristics, airlines, routes, aircraft information, and weather conditions.
+  <article class="team-card">
+    <h2>Logistic Regression</h2>
+    <p>Developed separate binary models for arriving and departing flights to predict delays of 15 minutes or more.</p>
+  </article>
 
-### Logistic Regression
+  <article class="team-card">
+    <h2>K-Means Clustering</h2>
+    <p>Grouped flights with similar scheduled characteristics and examined differences in their historical delay rates.</p>
+  </article>
 
-We developed separate binary logistic regression models for arriving and departing flights to predict delays of 15 minutes or more.
+  <article class="team-card">
+    <h2>XGBoost</h2>
+    <p>Used classification models to explore whether nonlinear relationships and interactions could improve delay predictions.</p>
+  </article>
 
-### K-Means Clustering
-
-We applied K-means clustering to identify groups of flights with similar scheduled characteristics and investigate differences in historical delay rates.
-
-### XGBoost
-
-We implemented XGBoost classification models to explore whether nonlinear relationships and interactions could improve flight delay predictions.
-
-### Model Evaluation
-
-We used chronological training, validation, and testing periods to evaluate model performance on future flight data. Evaluation metrics included ROC-AUC, precision, recall, and F1 scores.
+  <article class="team-card">
+    <h2>Model Evaluation</h2>
+    <p>Evaluated performance on future flight data using chronological training, validation, and testing periods. Metrics included ROC-AUC, precision, recall, and F1 score.</p>
+  </article>
+</div>
 
 ---
 
