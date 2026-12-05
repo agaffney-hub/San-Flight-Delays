@@ -167,7 +167,7 @@ img {
   margin-right: auto;
   margin-top: 2rem;
   margin-bottom: 2rem;
-  padding: 1.5rem 0;
+  padding: 24px;
   background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 12px;
@@ -179,6 +179,15 @@ img {
   max-width: var(--content-width);
   margin-left: auto;
   margin-right: auto;
+}
+
+#main-content.team-page {
+  padding: 1.5rem 0;
+}
+
+#main-content.team-page > h1,
+#main-content.team-page > h2,
+#main-content.team-page > p {
   padding-left: 24px;
   padding-right: 24px;
 }
@@ -549,4 +558,16 @@ img {
   .team-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Photo credit */
+.site-photo-credit {
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 8px;
+  color: var(--text-muted);
+}
+
+.site-photo-credit a {
+  color: inherit;
 }

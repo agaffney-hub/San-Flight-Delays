@@ -42,7 +42,7 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content"{% if page.title == "Team" %} class="team-page"{% endif %}>
     {{ content }}
   </main>
 <footer class="site-footer">

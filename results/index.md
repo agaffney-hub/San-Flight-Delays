@@ -4,12 +4,6 @@ title: Results
 description: Presenting exploratory findings, predictive model performance, and key insights into flight delays at San Diego International Airport.
 ---
 
----
-layout: default
-title: Results
-description: Explore historical flight delay patterns, predictive model performance, and weather associations at San Diego International Airport.
----
-
 # Research Findings & Results
 
 Our analysis of historical flight data from 2020–2025 revealed several patterns associated with delays at San Diego International Airport (SAN). Through exploratory analysis, clustering, and predictive modeling, we examined how scheduling characteristics, seasonal activity, and weather conditions relate to flight delays.
