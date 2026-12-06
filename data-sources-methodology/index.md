@@ -12,7 +12,7 @@ Our project integrates publicly available aviation, aircraft, and weather datase
 
 ## 1. Data Sources
 
-Our research incorporates data from three primary sources: the Bureau of Transportation Statistics (BTS), Federal Aviation Administration (FAA), and Meteostat. These datasets provide historical flight performance, aircraft information, and weather observations relevant to flight activity at SAN.
+Our research uses three primary sources: the Bureau of Transportation Statistics (BTS), Federal Aviation Administration (FAA), and Meteostat. Together, these datasets provide historical flight performance, aircraft information, and weather observations relevant to SAN.
 
 For field definitions, data types, and known dataset issues, see the
 [Data Dictionary]({{ '/data-sources-methodology/data-dictionary/' | relative_url }}).
@@ -41,9 +41,7 @@ For field definitions, data types, and known dataset issues, see the
 
 ## 2. Database Design
 
-To combine information from multiple sources, we designed a centralized relational SQL database. This structure allowed us to organize flight records, aircraft information, and weather observations into related tables for efficient querying and analysis.
-
-Our database design used an Entity-Relationship Diagram (ERD) to illustrate the relationships between datasets and establish a consistent structure for integrating information.
+A centralized relational SQL database was designed to connect flight records, aircraft information, and supporting datasets. An Entity-Relationship Diagram (ERD) illustrates the database structure and relationships between tables.
 
 <div class="team-grid team-grid-single">
   <article class="team-card">
@@ -52,6 +50,9 @@ Our database design used an Entity-Relationship Diagram (ERD) to illustrate the 
   </article>
 </div>
 
+For field definitions, data types, and known dataset issues, see our
+[folder with our documented design steps here](https://github.com/agaffney-hub/San-Flight-Delays/tree/main/data-sources-methodology/Queries-for-DB-creation).
+Queries-for-DB-creation
 ---
 
 ## 3. Data Preparation
@@ -80,42 +81,39 @@ These steps helped establish a consistent dataset for exploratory analysis and p
 
 ## 4. Analytical Methodology
 
-We used Python to conduct exploratory data analysis and develop predictive models. Our research incorporated several analytical techniques to investigate flight delay patterns and evaluate predictive performance.
+Python was used for exploratory data analysis, statistical investigation, and predictive modeling.
 
 <div class="team-grid">
   <article class="team-card">
     <h2>Exploratory Data Analysis</h2>
-    <p>Examined relationships between flight delays and scheduling characteristics, airlines, routes, aircraft information, and weather conditions.</p>
+    <p>Examined flight delay patterns across scheduling characteristics, airlines, routes, and aircraft information. Weather conditions were examined separately through secondary analysis.</p>
   </article>
 
   <article class="team-card">
     <h2>Logistic Regression</h2>
-    <p>Developed separate binary models for arriving and departing flights to predict delays of 15 minutes or more.</p>
+    <p>Developed separate classification models for arrival and departure delays of 15 minutes or more.</p>
   </article>
 
   <article class="team-card">
     <h2>K-Means Clustering</h2>
-    <p>Grouped flights with similar scheduled characteristics and examined differences in their historical delay rates.</p>
+    <p>Grouped flights with similar scheduled characteristics to examine differences in historical delay rates.</p>
   </article>
 
   <article class="team-card">
     <h2>XGBoost</h2>
-    <p>Used classification models to explore whether nonlinear relationships and interactions could improve delay predictions.</p>
+    <p>Evaluated a machine learning approach to identify nonlinear relationships and improve delay predictions.</p>
   </article>
 
   <article class="team-card">
     <h2>Model Evaluation</h2>
-    <p>Evaluated performance on future flight data using chronological training, validation, and testing periods. Metrics included ROC-AUC, precision, recall, and F1 score.</p>
+    <p>Used chronological training, validation, and testing periods to evaluate performance on future flight data. Metrics included ROC-AUC, precision, recall, and F1-score.</p>
   </article>
 </div>
 
 ---
 
-## Research Workflow
+## 5. Python Analysis Notebook
 
-Our overall process followed four stages:
+Explore the Python notebook containing the project's exploratory analysis, visualizations, and predictive modeling.
 
-1. **Data Collection:** Gathered aviation, aircraft, and weather datasets.
-2. **Database Integration:** Designed and populated a centralized relational SQL database.
-3. **Data Preparation & Analysis:** Cleaned, validated, and explored the integrated datasets.
-4. **Predictive Modeling:** Developed and evaluated machine learning models to investigate flight delays.
+[View Notebook on GitHub](https://github.com/agaffney-hub/San-Flight-Delays/tree/main/data-sources-methodology/BDA_600_EDA_+_Models.ipynb) · [Open in Google Colab](https://drive.google.com/file/d/1nqHzAJwruDY6OwPoAO8Phx6IM5jp1wPS/view?usp=sharing)

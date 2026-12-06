@@ -5,12 +5,14 @@ description: Definitions, sources, and known issues for the flight delay dataset
 permalink: /data-sources-methodology/data-dictionary/
 ---
 
-San Diego International (SAN) flights from January 1st, 2020 to December 31st, 2025\.   
-Total rows: 973,807. One row has 1 flight leg.
+# San Diego International (SAN) flights from January 1st, 2020 to December 31st, 2025\.   
+## Total rows: 973,807. One row has 1 flight leg.
 
-**Flight identity and calendar**
+---
 
-| Column | Type | Meaning | Source |
+### **Flight Identity and Calendar**
+
+| **Column** | **Type** | **Meaning** | **Source** |
 | :---- | :---- | :---- | :---- |
 | flight\_date | date | Scheduled local date of the flight | BTS |
 | yr | integer | Year, 2020 to 2025 | BTS |
@@ -30,9 +32,11 @@ Total rows: 973,807. One row has 1 flight leg.
 | other\_airport | text | Airport at the other end: the destination for departure, the origin for arrivals | Manually Added |
 | scheduled\_hour\_at\_san | integer | Scheduled hour, 0 to 23 in local SAN time: departure hour for departures, arrival hour for arrival | Manually Added |
 
-**Departure:**
+---
 
-| Column | Type | Meaning | Source |
+### **Departure:**
+
+| **Column** | **Type** | **Meaning** | **Source** |
 | :---- | :---- | :---- | :---- |
 | crs\_dep\_time | integer | Scheduled departure, hhmm local time (730 \= 7:30 AM) | BTS |
 | dep\_time | integer | Actual departure, hhmm local time. Blank for most cancelled flights | BTS |
@@ -43,9 +47,11 @@ Total rows: 973,807. One row has 1 flight leg.
 | taxi\_out | decimal | Minutes from gate to takeoff | BTS |
 | wheels\_off | integer | Takeoff time, hhmm local time | BTS |
 
-**Arrival:**
+---
 
-| Column | Type | Meaning | Source |
+### **Arrival:**
+
+| **Column** | **Type** | **Meaning** | **Source** |
 | :---- | :---- | :---- | :---- |
 | crs\_arr\_time | integer | Scheduled arrival, hhmm local time at the destination.This information is known in advance.  | BTS |
 | arr\_time | integer | Actual arrival, hhmm local time | BTS |
@@ -56,9 +62,9 @@ Total rows: 973,807. One row has 1 flight leg.
 | taxi\_in | decimal | Minutes from landing to gate | BTS |
 | wheels\_on | integer | Landing time, hhmm local time | BTS |
 
-**Flight status (duration and distance):**
+###  **Flight status (duration and distance):**
 
-| Column | Type | Meaning | Source |
+| **Column** | **Type** | **Meaning** | **Source** |
 | :---- | :---- | :---- | :---- |
 | cancelled | decimal | 1 if cancelled, else 0\. 18,576 (1.9%) | BTS |
 | cancelled \_code | text | A carrier, B weather, C national air system, D security, Blank if not cancelled | BTS |
@@ -69,9 +75,12 @@ Total rows: 973,807. One row has 1 flight leg.
 | distance | decimal | Route distance in miles.  | BTS |
 | distance\_group | integer | 250-mile bands: 1 is under 250 miles, 11 is 2,500 or more | BTS |
 
-**Delay causes (this data is only known after the flight): Most of the rows are blank. This data will only appear on the flights that arrive 15 or more minutes late. The 5 columns add up to the arrival delay.**
+---
 
-| Column | Type | Meaning | Source |
+###  **Delay Causes**
+#### (this data is only known after the flight): Most of the rows are blank. This data will only appear on the flights that arrive 15 or more minutes late. The 5 columns add up to the arrival delay.**
+
+| **Column** | **Type** | **Meaning** | **Source** |
 | :---- | :---- | :---- | :---- |
 | carrier\_delay | decimal | Minutes caused by the airline (crew, maintenance, cleaning, fueling) | BTS |
 | weather\_delay | decimal | Minutes caused by extreme weather | BTS |
@@ -79,9 +88,12 @@ Total rows: 973,807. One row has 1 flight leg.
 | Security\_delay | decimal | Minutes caused by security events | BTS |
 | late\_aircraft\_delay | decimal | Minutes caused by the previous flight of the same aircraft arriving late | BTS |
 
-**Weather at SAN: Daily values for the flight date, in metric units. Wind directions, peak gust, and sunshine have blanks. Data is daily, not hourly so it will not show conditions at the flight’s hour.**
+---
 
-| Column | Type | Meaning | Unit |
+### **Weather at SAN** 
+#### Daily values for the flight date, in metric units. Wind directions, peak gust, and sunshine have blanks. Data is daily, not hourly so it will not show conditions at the flight’s hour.**
+
+| **Column** | **Type** | **Meaning** | **Unit** |
 | :---- | :---- | :---- | :---- |
 | tavg | decimal | Average temperature | °C |
 | tmin | decimal | Lowest temperature | °C |
@@ -94,9 +106,11 @@ Total rows: 973,807. One row has 1 flight leg.
 | pres | decimal | Air pressure | hPa |
 | tsun | decimal | Sunshine duration | minutes |
 
-**Aircraft (from FAA Registry	)**
+---
 
-| Column | Type | Meaning |
+### **Aircraft (from FAA Registry)**
+
+| **Column** | **Type** | **Meaning** |
 | :---- | :---- | :---- |
 | aircraft\_manufacturer | text | Cleaned up maker name: Boeing, Airbus, etc. |
 | aircraft\_family | text | Grouped model, for example 737-800, 737 MAX 8, A321neo, E175.  |
@@ -109,9 +123,11 @@ Total rows: 973,807. One row has 1 flight leg.
 | aircraft\_year\_built | integer | Year the aircraft was manufactured |
 | aircraft\_source | text | Current if found in the current registry, deregistered if found in the deregistered file  |
 
-**Known Issues I came across:**
+---
 
-| Issue | Size | What to do |
+### **Known Issues I Came Across:**
+
+| **Issue** | **Size** | **What to do** |
 | :---- | :---- | :---- |
 | Aircraft columns blank | 12,402 flights (1.3%): 6,756 no tail number, 5,543 unmatched, 103 wrong matches removed | Treat those as missing. Don’t drop rows unless the model needs aircraft details |
 | Aircraft family grouping | All flights with aircraft | Check against the aircraft\_model instead before drawing conclusions. I just tried to cluster these intro groups |
