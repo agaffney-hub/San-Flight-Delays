@@ -42,7 +42,12 @@ To combine information from multiple sources, we designed a centralized relation
 
 Our database design used an Entity-Relationship Diagram (ERD) to illustrate the relationships between datasets and establish a consistent structure for integrating information.
 
-[Insert Entity-Relationship Diagram Here]
+<div class="team-grid">
+  <article class="team-card">
+    <img src="{{ '/assets/graphics/ERD-dbdiagramio.png' | relative_url }}" alt="ERD Diagram">
+    <h2>ERD Diagram</h2>
+  </article>
+</div>
 
 ---
 
@@ -60,6 +65,13 @@ Key preparation steps included:
 - Separating arriving and departing flights for independent analysis.
 
 These steps helped establish a consistent dataset for exploratory analysis and predictive modeling.
+
+<div class="team-grid">
+  <article class="team-card">
+    <img src="{{ '/assets/graphics/DataStructureOverview.png' | relative_url }}" alt="Data Structure Overview">
+    <h2>Data Structure Overview</h2>
+  </article>
+</div>
 
 ---
 
