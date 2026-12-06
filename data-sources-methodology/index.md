@@ -14,6 +14,9 @@ Our project integrates publicly available aviation, aircraft, and weather datase
 
 Our research incorporates data from three primary sources: the Bureau of Transportation Statistics (BTS), Federal Aviation Administration (FAA), and Meteostat. These datasets provide historical flight performance, aircraft information, and weather observations relevant to flight activity at SAN.
 
+For field definitions, data types, and known dataset issues, see the
+[Data Dictionary]({{ '/data-sources-methodology/data-dictionary/' | relative_url }}).
+
 <div class="team-grid">
   <article class="team-card">
     <h2>Flight Data – BTS</h2>
@@ -42,7 +45,7 @@ To combine information from multiple sources, we designed a centralized relation
 
 Our database design used an Entity-Relationship Diagram (ERD) to illustrate the relationships between datasets and establish a consistent structure for integrating information.
 
-<div class="team-grid">
+<div class="team-grid team-grid-single">
   <article class="team-card">
     <img src="{{ '/assets/graphics/ERD-dbdiagramio.png' | relative_url }}" alt="ERD Diagram">
     <h2>ERD Diagram</h2>
@@ -66,7 +69,7 @@ Key preparation steps included:
 
 These steps helped establish a consistent dataset for exploratory analysis and predictive modeling.
 
-<div class="team-grid">
+<div class="team-grid team-grid-single">
   <article class="team-card">
     <img src="{{ '/assets/graphics/DataStructureOverview.png' | relative_url }}" alt="Data Structure Overview">
     <h2>Data Structure Overview</h2>
