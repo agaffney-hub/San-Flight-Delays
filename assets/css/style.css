@@ -461,6 +461,14 @@ img {
 
 /* Interactive homepage navigation cards */
 
+.explore-section {
+  padding-bottom: 25px;
+}
+
+.explore-section .card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .explore-section .home-card {
   display: block;
   position: relative;
@@ -472,12 +480,10 @@ img {
   text-decoration: none;
   color: var(--text);
   overflow: hidden;
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease,
+              background 0.25s ease;
 }
 
 .home-card:hover,
@@ -511,23 +517,22 @@ img {
   line-height: 1.6;
 }
 
-/* Hidden preview description */
+/* Hidden preview descriptions */
 
 .home-card .card-preview {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-
-  transition:
-    max-height 0.35s ease,
-    opacity 0.3s ease,
-    margin 0.3s ease;
+  margin-top: 0;
+  transition: max-height 0.35s ease,
+              opacity 0.3s ease,
+              margin 0.3s ease;
 }
 
 .home-card:hover .card-preview,
 .home-card:focus-visible .card-preview,
 .home-card:focus-within .card-preview {
-  max-height: 130px;
+  max-height: 150px;
   opacity: 1;
   margin-top: 16px;
 }
@@ -546,15 +551,13 @@ img {
   font-weight: 700;
 }
 
-/* Mobile devices: keep previews visible */
-@media (hover: none) {
-  .home-card .card-preview {
-    max-height: 130px;
-    opacity: 1;
-    margin-top: 16px;
+/* Mobile layout */
+
+@media (max-width: 560px) {
+  .explore-section .card-grid {
+    grid-template-columns: 1fr;
   }
 }
-
 
 @media (max-width: 850px) {
   .hero {
