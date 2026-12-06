@@ -1,0 +1,134 @@
+Table flights {
+ flight_date date
+ carrier varchar
+ airline_id int
+ tail_num varchar
+ flight_num varchar
+ origin_airport_id int
+ dest_airport_id int
+ direction varchar
+ crs_dep_time int
+ dep_delay decimal
+ dep_del15 decimal
+ cancelled decimal
+ cancellation_code varchar
+ day_of_week int
+ distance_group int
+ dep_time_blk varchar
+ arr_time_blk varchar
+}
+
+Table weather_daily {
+ weather_date date [pk]
+ tavg decimal
+ prcp decimal
+ wspd decimal
+}
+
+Table flight_aircraft {
+ tail_num varchar
+ flight_date date
+ mfr_mdl_code varchar
+ eng_mfr_mdl varchar
+ aircraft_source varchar
+  indexes {
+   (tail_num, flight_date) [pk]
+ }
+}
+
+Table faa_aircraft_current {
+ n_number varchar [pk]
+ mfr_mdl_code varchar
+ eng_mfr_mdl varchar
+ year_mfr int
+}
+
+Table faa_aircraft_dereg {
+ n_number varchar
+ mfr_mdl_code varchar
+ eng_mfr_mdl varchar
+ cancel_date date
+}
+
+Table faa_acftref {
+ mfr_mdl_code varchar [pk]
+ model varchar
+ seats int
+}
+
+Table faa_engine {
+ eng_mfr_mdl varchar [pk]
+ thrust int
+}
+
+Table l_unique_carriers {
+ code varchar [pk]
+ description varchar
+}
+
+Table l_airline_id {
+ code int [pk]
+ description varchar
+}
+
+Table l_airport_id {
+ code int [pk]
+ description varchar
+}
+
+Table l_weekdays {
+ code int [pk]
+ description varchar
+}
+
+Table l_distance_group_250 {
+ code int [pk]
+ description varchar
+}
+
+Table l_deparrblk {
+ code varchar [pk]
+ description varchar
+}
+
+Table l_cancellation {
+ code varchar [pk]
+ description varchar
+}
+
+Ref: flights.flight_date > weather_daily.weather_date
+Ref: flights.(tail_num, flight_date) > flight_aircraft.(tail_num, flight_date)
+Ref: flight_aircraft.mfr_mdl_code > faa_acftref.mfr_mdl_code
+Ref: flight_aircraft.eng_mfr_mdl > faa_engine.eng_mfr_mdl
+Ref: flight_aircraft.tail_num > faa_aircraft_current.n_number
+Ref: flight_aircraft.tail_num > faa_aircraft_dereg.n_number
+Ref: faa_aircraft_current.mfr_mdl_code > faa_acftref.mfr_mdl_code
+Ref: faa_aircraft_current.eng_mfr_mdl > faa_engine.eng_mfr_mdl
+Ref: faa_aircraft_dereg.mfr_mdl_code > faa_acftref.mfr_mdl_code
+Ref: faa_aircraft_dereg.eng_mfr_mdl > faa_engine.eng_mfr_mdl
+Ref: flights.carrier > l_unique_carriers.code
+Ref: flights.airline_id > l_airline_id.code
+Ref: flights.origin_airport_id > l_airport_id.code
+Ref: flights.dest_airport_id > l_airport_id.code
+Ref: flights.day_of_week > l_weekdays.code
+Ref: flights.distance_group > l_distance_group_250.code
+Ref: flights.dep_time_blk > l_deparrblk.code
+Ref: flights.arr_time_blk > l_deparrblk.code
+Ref: flights.cancellation_code > l_cancellation.code
+
+TableGroup lookups {
+ l_unique_carriers
+ l_airline_id
+ l_airport_id
+ l_weekdays
+ l_distance_group_250
+ l_deparrblk
+ l_cancellation
+}
+
+TableGroup faa_registry {
+ faa_aircraft_current
+ faa_aircraft_dereg
+ faa_acftref
+ faa_engine
+}
