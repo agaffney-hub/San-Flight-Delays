@@ -575,6 +575,14 @@ img {
   }
 }
 
+/* PowerBI section */
+.powerbi-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
 /* Photo credit */
 .site-photo-credit {
   text-align: center;
