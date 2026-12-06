@@ -17,7 +17,7 @@ Explore our interactive Power BI dashboard to examine flight delay patterns acro
 <div class="powerbi-container">
   <iframe
     title="CapstoneBDA600-DASHBOARD"
-    src="https://app.powerbi.com/view?r=eyJrIjoiMzYyMTJkNzEtYzEyNS00YmZjLWI0MDUtNDQ2NGNmYjQxZjZjIiwidCI6Ijk2NzNlOWE4LWFhNTctNDQ2MS05MzM2LTVmZDNmMDAzNGUxOCIsImMiOjZ9&pageView=fitToWidth"
+    src="https://app.powerbi.com/view?r=eyJrIjoiMzYyMTJkNzEtYzEyNS00YmZjLWI0MDUtNDQ2NGNmYjQxZjZjIiwidCI6Ijk2NzNlOWE4LWFhNTctNDQ2MS05MzM2LTVmZDNmMDAzNGUxOCIsImMiOjZ9"
     frameborder="0"
     allowFullScreen="true">
   </iframe>

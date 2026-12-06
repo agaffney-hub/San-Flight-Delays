@@ -459,20 +459,102 @@ img {
   padding-bottom: 25px;
 }
 
-.explore-section .card {
+/* Interactive homepage navigation cards */
+
+.explore-section .home-card {
+  display: block;
+  position: relative;
+  min-height: 205px;
+  padding: 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--aviation-blue);
+  background: #F7FBFD;
+  box-shadow: 0 8px 22px rgba(16, 40, 61, 0.10);
+}
+
+.home-card .card-category {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--aviation-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.home-card h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-size: 21px;
+}
+
+.home-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
   line-height: 1.6;
 }
 
-.explore-section .card a {
-  display: inline-block;
-  margin-top: 15px;
-  font-weight: 700;
-  text-decoration: none;
+/* Hidden preview description */
+
+.home-card .card-preview {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+
+  transition:
+    max-height 0.35s ease,
+    opacity 0.3s ease,
+    margin 0.3s ease;
 }
 
-.explore-section .card a:hover {
-  text-decoration: underline;
+.home-card:hover .card-preview,
+.home-card:focus-visible .card-preview,
+.home-card:focus-within .card-preview {
+  max-height: 130px;
+  opacity: 1;
+  margin-top: 16px;
 }
+
+.home-card .card-preview p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.home-card .card-link {
+  display: inline-block;
+  color: var(--aviation-blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Mobile devices: keep previews visible */
+@media (hover: none) {
+  .home-card .card-preview {
+    max-height: 130px;
+    opacity: 1;
+    margin-top: 16px;
+  }
+}
+
 
 @media (max-width: 850px) {
   .hero {
