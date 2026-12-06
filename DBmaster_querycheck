@@ -1,0 +1,100 @@
+-- Final data checks before creating master file for Devon and Amy to do EDA, modeling and analysis. 
+-- Run these against that master file and added expected result for each.
+ 
+-- 1) COVERAGE. Every day from 2020-01-01 to 2025-12-31 should appear.
+SELECT min(flight_date) AS first_date, max(flight_date) AS last_date,
+       count(DISTINCT flight_date) AS distinct_days,
+       count(DISTINCT date_trunc('month', flight_date)) AS distinct_months
+FROM san_flights.flights_eda_aircraft;
+-- Expect distinct_days = 2192 and distinct_months = 72.
+ 
+-- 2) FLIGHTS PER MONTH. Look for gaps or spikes. 2020 spring should be low (COVID).
+SELECT date_trunc('month', flight_date) AS month, direction, count(*) AS flights
+FROM san_flights.flights_eda_aircraft GROUP BY 1, 2 ORDER BY 1, 2;
+ 
+-- 3) CANCELLED AND DIVERTED. Cancelled flights have blank departure times, so they need a filter in models.
+SELECT count(*) AS flights,
+       count_if(cancelled = 1) AS cancelled,
+       count_if(diverted = 1) AS diverted,
+       count_if(cancelled = 1 AND diverted = 1) AS both_flags,
+       count_if(cancelled = 1 AND dep_time IS NOT NULL) AS cancelled_with_dep_time,
+       count_if(cancelled = 0 AND diverted = 0 AND dep_time IS NULL) AS completed_without_dep_time
+FROM san_flights.flights_eda_aircraft;
+-- Expect both_flags = 0, cancelled_with_dep_time = 0, completed_without_dep_time near 0.
+ 
+-- 4) CANCELLATION CODES. Only A, B, C, D (carrier, weather, NAS, security) should appear.
+SELECT cancellation_code, count(*) AS flights, count_if(cancelled = 1) AS cancelled_flights
+FROM san_flights.flights_eda_aircraft GROUP BY 1 ORDER BY 2 DESC;
+ 
+-- 5) MISSING TAIL NUMBERS. Are the 6,756 mostly cancelled flights?
+SELECT cancelled, count(*) AS flights_without_tail
+FROM san_flights.flights_eda_aircraft WHERE tail_num IS NULL GROUP BY 1;
+ 
+-- 6) 15-MINUTE FLAGS MATCH THE MINUTES. Both counts must be 0.
+SELECT count_if(dep_delay IS NOT NULL AND ((dep_delay >= 15 AND dep_del15 <> 1) OR (dep_delay < 15 AND dep_del15 <> 0))) AS dep_flag_mismatch,
+       count_if(arr_delay IS NOT NULL AND ((arr_delay >= 15 AND arr_del15 <> 1) OR (arr_delay < 15 AND arr_del15 <> 0))) AS arr_flag_mismatch
+FROM san_flights.flights_eda_aircraft;
+ 
+-- 7) DELAY SPREAD. Report medians because of outliers. Departures only.
+SELECT approx_percentile(dep_delay, 0.5) AS median, approx_percentile(dep_delay, 0.9) AS p90,
+       approx_percentile(dep_delay, 0.99) AS p99, min(dep_delay) AS min_delay, max(dep_delay) AS max_delay,
+       count_if(dep_delay > 180) AS over_3_hours, count_if(dep_delay > 720) AS over_12_hours,
+       avg(dep_del15) AS share_delayed_15plus
+FROM san_flights.flights_eda_aircraft WHERE direction = 'departure' AND cancelled = 0;
+ 
+-- 8) THE 20 LONGEST DEPARTURE DELAYS. Real events or data errors? Check carrier and date.
+SELECT flight_date, carrier, flight_num, other_airport, crs_dep_time, dep_time, dep_delay, carrier_delay, weather_delay, nas_delay, late_aircraft_delay
+FROM san_flights.flights_eda_aircraft
+WHERE direction = 'departure' AND cancelled = 0
+ORDER BY dep_delay DESC LIMIT 20;
+ 
+-- 9) EARLY DEPARTURES. Very negative values hint at a time error. Expect few below -60.
+SELECT count_if(dep_delay < -60) AS earlier_than_60, min(dep_delay) AS earliest
+FROM san_flights.flights_eda_aircraft WHERE direction = 'departure' AND cancelled = 0;
+ 
+-- 10) DELAY-CAUSE COLUMNS. Filled only for flights 15+ minutes late on arrival.
+-- Causes should add up to arrival delay. Flights under 15 minutes should have blank causes.
+SELECT count_if(arr_del15 = 1) AS late_arrivals,
+       count_if(arr_del15 = 1 AND carrier_delay IS NULL) AS late_without_causes,
+       count_if(arr_del15 = 0 AND carrier_delay IS NOT NULL) AS ontime_with_causes,
+       count_if(arr_del15 = 1 AND carrier_delay IS NOT NULL
+                AND abs(coalesce(carrier_delay,0) + coalesce(weather_delay,0) + coalesce(nas_delay,0)
+                      + coalesce(security_delay,0) + coalesce(late_aircraft_delay,0) - arr_delay) > 1) AS causes_not_adding_up
+FROM san_flights.flights_eda_aircraft WHERE direction = 'arrival';
+ 
+-- 11) TIME FORMAT. Scheduled times must run 0 to 2359. Expect 0 rows outside the range.
+SELECT count_if(crs_dep_time < 0 OR crs_dep_time > 2359) AS bad_crs_dep,
+       count_if(crs_arr_time < 0 OR crs_arr_time > 2359) AS bad_crs_arr,
+       count_if(crs_dep_time % 100 > 59) AS bad_dep_minutes
+FROM san_flights.flights_eda_aircraft;
+ 
+-- 12) ROUTE DISTANCE. Each route should have one distance. Expect 0 rows.
+SELECT origin, dest, count(DISTINCT distance) AS distances
+FROM san_flights.flights_eda_aircraft GROUP BY 1, 2 HAVING count(DISTINCT distance) > 1;
+ 
+-- 13) CARRIERS BY YEAR. Check for carrier changes or gaps.
+SELECT carrier, yr, count(*) AS flights FROM san_flights.flights_eda_aircraft GROUP BY 1, 2 ORDER BY 1, 2;
+ 
+-- 14) LOOKUP MATCHES. First run DESCRIBE on each lookup to confirm column names (shown as code and description).
+DESCRIBE san_flights.l_unique_carriers;
+DESCRIBE san_flights.l_airport_code;
+-- Then, if the columns are code and description, expect 0 unmatched in each:
+SELECT count(DISTINCT f.carrier) AS carriers_without_name
+FROM san_flights.flights_eda_aircraft f
+LEFT JOIN san_flights.l_unique_carriers c ON c.code = f.carrier
+WHERE c.code IS NULL;
+SELECT count(DISTINCT f.other_airport) AS airports_without_name
+FROM san_flights.flights_eda_aircraft f
+LEFT JOIN san_flights.l_airport_code a ON a.code = f.other_airport
+WHERE a.code IS NULL;
+ 
+-- 15) WEATHER. Valid ranges and gaps. Temperatures are in Celsius (Meteostat default).
+SELECT count(*) AS days, count_if(tavg IS NULL) AS no_tavg, count_if(tmin > tmax) AS min_above_max,
+       count_if(prcp < 0) AS negative_rain, min(tmin) AS coldest, max(tmax) AS hottest,
+       max(prcp) AS most_rain, count_if(wspd IS NULL) AS no_wind, count_if(pres IS NULL) AS no_pressure
+FROM san_flights.weather_daily;
+-- Expect days = 2192 and no impossible values. San Diego highs should stay below about 40 C.
+ 
+-- 16) FLIGHTS PER DAY. Find days with unusually few flights (data gap or real disruption).
+SELECT flight_date, count(*) AS flights
+FROM san_flights.flights_eda_aircraft GROUP BY 1 ORDER BY 2 ASC LIMIT 15;
