@@ -52,7 +52,7 @@ A centralized relational SQL database was designed to connect flight records, ai
 
 For field definitions, data types, and known dataset issues, see our
 [folder with our documented design steps here](https://github.com/agaffney-hub/San-Flight-Delays/tree/main/data-sources-methodology/Queries-for-DB-creation).
-Queries-for-DB-creation
+
 ---
 
 ## 3. Data Preparation
