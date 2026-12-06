@@ -27,13 +27,20 @@ description: Exploring flight delays at San Diego International Airport.
 
 </section>
 
+
 <section class="explore-section">
 
   <h2>Explore the Project</h2>
 
   <div class="card-grid">
 
+    <!-- Project Overview -->
     <a class="card home-card" href="{{ '/overview/' | relative_url }}">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 16l8-4V4.5a2 2 0 0 1 4 0V12l8 4v2l-8-2-2 4-2-1-2-3-6 2z"/>
+        </svg>
+      </span>
       <span class="card-category">01 · Background & Objectives</span>
       <h3>Project Overview</h3>
       <p>Research background, objectives, and problem statement.</p>
@@ -48,7 +55,15 @@ description: Exploring flight delays at San Diego International Airport.
       </div>
     </a>
 
+    <!-- Data & Methodology -->
     <a class="card home-card" href="{{ '/data-sources-methodology/' | relative_url }}">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <ellipse cx="12" cy="5" rx="8" ry="3"/>
+          <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+          <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+        </svg>
+      </span>
       <span class="card-category">02 · Data & Analysis</span>
       <h3>Data & Methodology</h3>
       <p>Data sources, database design, and analytical methods.</p>
@@ -63,7 +78,16 @@ description: Exploring flight delays at San Diego International Airport.
       </div>
     </a>
 
+    <!-- Results -->
     <a class="card home-card" href="{{ '/results/' | relative_url }}">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 20V10h4v10"/>
+          <path d="M10 20V4h4v16"/>
+          <path d="M16 20v-7h4v7"/>
+          <path d="M2 20h20"/>
+        </svg>
+      </span>
       <span class="card-category">03 · Findings & Models</span>
       <h3>Results</h3>
       <p>Interactive dashboards, key findings, and model performance.</p>
@@ -78,7 +102,16 @@ description: Exploring flight delays at San Diego International Airport.
       </div>
     </a>
 
+    <!-- Meet the Team -->
     <a class="card home-card" href="{{ '/team/' | relative_url }}">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3.5"/>
+          <path d="M2 20v-1.5a7 7 0 0 1 14 0V20z"/>
+          <path d="M16 5.5a3.5 3.5 0 0 1 0 6.8"/>
+          <path d="M18 14a5 5 0 0 1 4 4.5V20h-3"/>
+        </svg>
+      </span>
       <span class="card-category">04 · Project Contributors</span>
       <h3>Meet the Team</h3>
       <p>Team members and individual project contributions.</p>
