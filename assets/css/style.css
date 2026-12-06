@@ -678,9 +678,9 @@ img {
 
 .home-card .card-icon {
   display: block;
-  width: 34px;
-  height: 34px;
-  margin-bottom: 18px;
+  width: clamp(20px, 2vw, 26px);
+  height: clamp(20px, 2vw, 26px);
+  margin-bottom: clamp(10px, 1.2vw, 14px);
   color: var(--aviation-blue);
 }
 
