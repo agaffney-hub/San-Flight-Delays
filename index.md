@@ -27,6 +27,28 @@ description: Exploring flight delays at San Diego International Airport.
 
 </section>
 
+<section class="video-section">
+
+  <h2>Project Presentation</h2>
+
+  <p>
+    Watch our presentation for an overview of the research,
+    analytical approach, key findings, and machine learning models.
+  </p>
+
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/2nAt4O3sTpI"
+      title="San Diego Airport Flight Delay Analysis Presentation"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+</section>
+
 
 <section class="explore-section">
 
